@@ -1,6 +1,6 @@
 
 import WaterLily: ∂,ϕ,ϕu,ϕuL,ϕuR,ϕuP,mom_predict!,mom_correct!,conv_diff!,accelerate!, measure!,udf!,
-                  BDIM!,scale_u!,exitBC!,flux_out
+                  BDIM!,scale_u!,exitBC!,flux_out,CFL
 
 using StaticArrays
 
@@ -118,6 +118,7 @@ function mom_correct!(a::ThermalFlow, t; udf=nothing, kwargs...)
 end
 
 function CFL(a::ThermalFlow;Δt_max=10)
+    fill!(a.σ,0) # the ghosts hold scratch values (such as the fluxes of conv_diff!)
     @inside a.σ[I] = flux_out(I,a.u)
     min(Δt_max,inv(maximum(a.σ)+5*(a.ν+a.κ)))
 end

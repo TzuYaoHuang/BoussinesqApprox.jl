@@ -48,7 +48,7 @@ Re,Pr = 500,0.71
 sim = heated_circle(512;Re,Pr,mem=CuArray)
 
 ts, Nu, Cds, Nu_sim, Cd_sim = mean_Nu(sim)
-Nu_ref = Nu_churchill_bernstein(Re,Pr)
+Nu_ref = Nu_churchill_bernstein(2Re,Pr) # Re is radius-based (ν=U*radius/Re); the correlation needs Re_D
 @info "Nu (simulation, time-averaged) = $(round(Nu_sim,digits=2))"
 @info "Nu (Churchill-Bernstein)       = $(round(Nu_ref,digits=2))"
 @info "relative error                 = $(round(100*(Nu_sim-Nu_ref)/Nu_ref,digits=1))%"
